@@ -1,91 +1,86 @@
 // class IslamicPost {
-//   final String id;
-//   final String name;
-//   final List<String> author;
+//   final int id;
+//   final String title;
 //   final String description;
-//   final String file; // PDF URL
+//   final String details;
 //   final String category;
+//   final int categoryId;
+//   final String author;
+//   final String? pdf;
+//   final String? image;
+//   final String? audio;
+//   final DateTime createdAt;
 
 //   IslamicPost({
 //     required this.id,
-//     required this.name,
-//     required this.author,
+//     required this.title,
 //     required this.description,
-//     required this.file,
+//     required this.details,
 //     required this.category,
-//   });
-
-//   factory IslamicPost.fromJson(Map<String, dynamic> json) {
-//     return IslamicPost(
-//       id: json["_id"],
-//       name: json["name"],
-//       author: List<String>.from(json["author"]),
-//       description: json["description"],
-//       file: json["file"],
-//       category: json["category"]["name"], // ✅ nested
-//     );
-//   }
-// }
-// class IslamicPost {
-//   final String name;
-//   final List<String> author;
-//   final String description;
-//   final String file;
-
-//   IslamicPost({
-//     required this.name,
+//     required this.categoryId,
 //     required this.author,
-//     required this.description,
-//     required this.file,
+//     this.pdf,
+//     this.image,
+//     this.audio,
+//     required this.createdAt,
 //   });
 
 //   factory IslamicPost.fromJson(Map<String, dynamic> json) {
 //     return IslamicPost(
-//       name: json['name'] ?? '',
-//       author: List<String>.from(json['author'] ?? []),
+//       id: int.tryParse(json['id'].toString()) ?? 0,
+//       title: json['title'] ?? '',
 //       description: json['description'] ?? '',
-//       file: json['file'] ?? '', // 🔑 This should be secure_url
+//       details: json['details'] ?? '',
+//       category: json['category'] ?? '',
+//       categoryId: int.tryParse(json['category_id'].toString()) ?? 0,
+//       author: json['author'] ?? '',
+//       pdf: json['pdf_url'],
+//       image: json['image_url'],
+//       audio: json['audio_url'],
+//       createdAt: DateTime.tryParse(json['created_at'] ?? '') ?? DateTime.now(),
 //     );
 //   }
 // }
 class IslamicPost {
-  final String id;
-  final String name;
-  final List<String> author;
+  final int id;
+  final String title;
   final String description;
-  final dynamic category; // 👈 kabhi String ya Map aa sakta hai
-  final String file;
+  final String details;
+  final String category;
+  final int categoryId;
+  final String author;
+  final String? pdf;
+  final String? image;
+  final String? audio;
   final DateTime createdAt;
 
   IslamicPost({
     required this.id,
-    required this.name,
-    required this.author,
+    required this.title,
     required this.description,
+    required this.details,
     required this.category,
-    required this.file,
+    required this.categoryId,
+    required this.author,
+    this.pdf,
+    this.image,
+    this.audio,
     required this.createdAt,
   });
 
   factory IslamicPost.fromJson(Map<String, dynamic> json) {
     return IslamicPost(
-      id: json['_id'],
-      name: json['name'],
-      author: List<String>.from(json['author']),
-      description: json['description'],
-      category: json['category'], // 👈 string ya object dono handle
-      file: json['file'],
-      createdAt: DateTime.parse(json['createdAt']),
+      id: int.tryParse(json['id'].toString()) ?? 0,
+      title: json['title'] ?? '',
+      description: json['description'] ?? '',
+      details: json['details'] ?? '',
+      category: json['category'] ?? '',
+      categoryId: int.tryParse(json['category_id'].toString()) ?? 0,
+      author: json['author'] ?? '',
+      pdf: json['pdf_url'],
+      image: json['image_url'],
+      audio: json['audio_url'],
+      createdAt: DateTime.tryParse(json['created_at'] ?? '') ?? DateTime.now(),
     );
   }
-}
-String getCategoryName(dynamic category) {
-  if (category == null) return "";
-  if (category is Map<String, dynamic>) {
-    return category['name'] ?? "";
-  }
-  if (category is String) {
-    return category; // agar sirf ID hai
-  }
-  return "";
 }
